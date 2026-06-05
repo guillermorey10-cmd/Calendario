@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calendario - MVP</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">Calendario</div>
+    <nav class="top-nav">
+      <button data-view="dashboard" class="nav-btn active">Dashboard</button>
+      <button data-view="monthly" class="nav-btn">Mensual</button>
+      <button data-view="weekly" class="nav-btn">Semanal</button>
+      <button data-view="manage" class="nav-btn">Gestionar</button>
+    </nav>
+    <div class="header-actions">
+      <button id="create-event-btn" class="primary">Crear evento</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section id="dashboard" class="view active">
+      <div class="dash-grid">
+        <div class="card upcoming">
+          <h3>Próximos eventos</h3>
+          <ul id="upcoming-list"></ul>
+        </div>
+        <div class="card quick-calendar">
+          <h3>Calendario rápido</h3>
+          <div id="quick-calendar"></div>
+        </div>
+        <div class="card quick-actions">
+          <h3>Accesos rápidos</h3>
+          <div class="actions">
+            <button id="go-monthly">Ir a Mensual</button>
+            <button id="go-weekly">Ir a Semanal</button>
+            <button id="go-manage">Gestionar eventos</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="monthly" class="view">
+      <div class="calendar-header card">
+        <button id="prev-month">‹</button>
+        <h2 id="month-year"></h2>
+        <button id="next-month">›</button>
+      </div>
+      <div id="month-grid" class="month-grid card"></div>
+    </section>
+
+    <section id="weekly" class="view">
+      <div class="card week-header">
+        <h2 id="week-range"></h2>
+      </div>
+      <div id="week-grid" class="week-grid card"></div>
+    </section>
+
+    <section id="manage" class="view">
+      <div class="card manage-card">
+        <h2>Gestionar eventos</h2>
+        <div class="filters">
+          <select id="filter-type">
+            <option value="all">Todos</option>
+            <option value="cita medica">Cita médica</option>
+            <option value="entrenamiento">Entrenamiento</option>
+            <option value="cumpleanos">Cumpleaños</option>
+            <option value="personalizado">Personalizado</option>
+          </select>
+        </div>
+        <ul id="events-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Event Modal -->
+  <div id="event-modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="close-modal">×</button>
+      <h3 id="modal-title">Crear evento</h3>
+      <form id="event-form">
+        <label>Título<input type="text" name="title" required></label>
+        <label>Descripción<textarea name="description"></textarea></label>
+        <label>Tipo
+          <select name="type">
+            <option value="cita medica">Cita médica</option>
+            <option value="entrenamiento">Entrenamiento</option>
+            <option value="cumpleanos">Cumpleaños</option>
+            <option value="personalizado">Personalizado</option>
+          </select>
+        </label>
+        <label>Fecha inicio<input type="date" name="startDate" required></label>
+        <label>Fecha fin<input type="date" name="endDate"></label>
+        <label>Hora<input type="time" name="time"></label>
+        <label>Recurrencia
+          <select name="recurrence">
+            <option value="none">Ninguna</option>
+            <option value="weekly">Semanal</option>
+            <option value="monthly">Mensual</option>
+            <option value="annual">Anual</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button type="submit" class="primary">Guardar</button>
+          <button type="button" id="delete-event" class="danger" style="display:none;">Eliminar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
